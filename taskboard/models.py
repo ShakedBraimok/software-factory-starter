@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from datetime import datetime
+from datetime import date, datetime
 
 
 @dataclass(frozen=True)
@@ -22,6 +22,8 @@ class Task:
     assignee_id: str
     # Tasks marked confidential are visible only to their assignee and to admins.
     confidential: bool = False
+    status: str = "todo"
+    due_date: date | None = None
 
 
 @dataclass(frozen=True)
