@@ -9,7 +9,7 @@ You fork this repo, connect an AI coding agent ([OpenHands](https://github.com/O
 ## What you need
 - A GitHub account.
 - **Your own** API key for an LLM provider supported by OpenHands (for example Anthropic or OpenAI). Secrets are not copied to forks, so every learner adds their own key, and the usage is billed to that key.
-- **Cost:** each agent run stops at $2 by default (`MAX_BUDGET_USD`). The four labs use about 6 to 8 agent runs plus 2 reviews, so with the default cap your spend can't go over about $20, and is usually well below it. Lower the cap if you want.
+- **Cost:** in our test runs with the default model (`claude-sonnet-5-5`), each agent run took 30 to 75 seconds and cost $0.05 to $0.12, and **all four labs together cost under $1** (about 8 agent runs and 2 reviews). Each run also stops at $2 (`MAX_BUDGET_USD`) as a safety net. The PR body shows what each run cost.
 - No local setup. Everything runs in GitHub Actions. Running OpenHands on your own machine is an optional bonus (see [labs/BONUS-local.md](labs/BONUS-local.md)).
 
 ## Meet Taskboard, the app you'll work on
