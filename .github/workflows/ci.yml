@@ -30,6 +30,8 @@ jobs:
           python-version: '3.13'
       - run: pip install pytest
       - run: python -m pytest -q
+      # Lab 4: check what real (non-admin) users receive, so a leak fails CI.
+      - run: python scripts/prod_check.py
       - name: Show the result on the pull request
         if: always() && github.event_name == 'workflow_dispatch'
         run: |
