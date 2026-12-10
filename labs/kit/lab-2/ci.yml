@@ -1,10 +1,12 @@
 # Copy to .github/workflows/ci.yml
 name: CI
 
+# Runs on every push to any branch, so a pull request from a branch of this repo gets CI.
+# There is no pull_request trigger on purpose: for a PR opened by the factory's workflow
+# token, GitHub holds a pull_request run for a maintainer's approval. The factory starts
+# CI itself (workflow_dispatch) on the agent's branch instead.
 on:
-  pull_request:
   push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -18,9 +20,8 @@ jobs:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
     steps:
-      # The agent's PR is opened by the workflow token, which doesn't start pull_request
-      # workflows. So the factory starts CI with workflow_dispatch on the PR's branch,
-      # and CI reports its result on that commit, where the PR shows it as the "CI" check.
+      # A dispatched run isn't listed on the PR by itself, so report the result on the
+      # commit, where the PR shows it as the "CI" check.
       - name: Show "CI running" on the pull request
         if: github.event_name == 'workflow_dispatch'
         run: gh api "repos/${{ github.repository }}/statuses/${{ github.sha }}" -f state=pending -f context=CI -f description="Tests are running" -f target_url="$RUN_URL"
