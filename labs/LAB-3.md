@@ -16,12 +16,15 @@ The feature: **CSV export of a project's tasks.** It has a permission rule behin
    - Did it find D-7?
    - Does "how I will show it works" include a non-admin user who must *not* see a confidential task?
    - If not, edit the issue and add the `agent-plan` label to plan again.
-3. **Approve.** Comment `/approve` (the plan comment ends with it in a box: use its copy button). The agent builds the change and follows your approved plan.
-4. **Add the review agent.**
-   - Copy `labs/kit/lab-3/pr-review.yml` to `.github/workflows/pr-review.yml`.
-   - Write your team's review rules in `.agents/skills/code-review.md`. Compare with `labs/kit/lab-3/code-review.example.md`.
+3. **Approve.** Comment `/approve` (the plan comment ends with it in a box: use its copy button). If the plan asked you questions, answer them in a comment first, or in the same comment below `/approve`. The agent builds the change, following the plan and your answers.
+4. **Add the review agent.** This is a second OpenHands agent, with one job: it reads a pull request and comments on it. It doesn't write code. Out of the box it reviews like any careful engineer; your rules file teaches it what *your* team checks, such as the D-7 permission rule.
+   - Copy `labs/kit/lab-3/pr-review.yml` to `.github/workflows/pr-review.yml`. This is the trigger: it runs the review when a PR gets the `review-this` label.
+   - Create the file `.agents/skills/code-review.md` (a new folder, `.agents/skills/`) and write your team's review rules in it: which decisions to check, what counts as evidence, what blocks a merge. Then compare with `labs/kit/lab-3/code-review.example.md` and take what you missed. Keep the `name: code-review` header from the example: it tells OpenHands to use your rules instead of its default review.
    - Commit both to `main`.
-5. **Review.** On the export PR, add the **`review-this`** label. Read the OpenHands review next to your own.
+5. **Review.** On the export PR, add the **`review-this`** label. In 2 to 3 minutes the reviewer posts its comments on the PR. Read them next to your own review:
+   - Did it name D-7?
+   - Did it catch what you caught, or something you missed?
+   - Is there anything only a person could judge?
 6. **Release decision.** Would you merge? Write down why in one sentence, naming the evidence. If the answer is yes, merge.
 
    > **You might be wondering: why not let the factory merge after `/approve`?** You approved a *plan*, not the result. The release decision needs the evidence that only exists after the build: tests, CI, the review. Letting the factory merge by policy is the next stage, once your evidence rules are good enough to trust (the video after Lab 4).

@@ -97,16 +97,25 @@ jobs:
       - name: Find an approved plan
         if: steps.gate.outputs.go == 'true' && env.MODE == 'build'
         run: |
-          gh api "repos/${{ github.repository }}/issues/$ISSUE_NUMBER/comments" --paginate > /tmp/comments.json
+          gh api "repos/${{ github.repository }}/issues/$ISSUE_NUMBER/comments" --paginate \
+            --jq '.[] | {body, bot: (.user.type == "Bot")} | tojson' > /tmp/comments.jsonl
           python3 - <<'PY'
           import json, os
-          cs = json.load(open("/tmp/comments.json"))
-          approved = any(c["body"].strip().lower().startswith("/approve") for c in cs)
-          plans = [c["body"] for c in cs if c["body"].startswith("### Agent plan")]
-          plan = plans[-1] if (approved and plans) else ""
+          cs = [json.loads(l) for l in open("/tmp/comments.jsonl") if l.strip()]
+          last = max((i for i, c in enumerate(cs) if c["body"].startswith("### Agent plan")), default=None)
+          text = ""
+          if last is not None:
+              # What people wrote after the plan: the /approve comment and any answers to its questions.
+              after = [c["body"].strip() for c in cs[last + 1:] if not c["bot"]]
+              if any(b.lower().startswith("/approve") for b in after):
+                  notes = [b[len("/approve"):].strip() if b.lower().startswith("/approve") else b for b in after]
+                  notes = [n for n in notes if n]
+                  text = cs[last]["body"]
+                  if notes:
+                      text += "\n\nThe person also wrote (answers and changes, these win over the plan):\n" + "\n\n".join(notes)
           with open(os.environ["GITHUB_ENV"], "a") as f:
-              f.write("APPROVED_PLAN<<EOF_PLAN\n" + plan + "\nEOF_PLAN\n")
-          print("approved plan found" if plan else "no approved plan")
+              f.write("APPROVED_PLAN<<EOF_PLAN\n" + text + "\nEOF_PLAN\n")
+          print("approved plan found" if text else "no approved plan")
           PY
 
       - name: Run the agent
