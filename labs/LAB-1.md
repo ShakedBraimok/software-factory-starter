@@ -18,11 +18,18 @@ In Unit 1 you saw that writing code is no longer the slow part. Now measure it o
 2. **Issues > New issue > "Lab 1 · Show when a pause ends".** Read the issue before you submit it. Write the time in your log: *intent written*.
    > **No Issues tab?** Forks start with issues off. Tick **Issues** under **Settings > General > Features**.
 3. **Submit it.** That starts the agent: opening an issue is the trigger. Within a minute the agent comments that it started, with a link to the run log. Open it and watch for a minute.
+   > **You might be wondering: where is the factory's code?** Two files: [`.github/workflows/agent.yml`](../.github/workflows/agent.yml) decides when the agent runs and opens the PR, and [`.github/agent/run_agent.py`](../.github/agent/run_agent.py) runs OpenHands. Both are short. Read them, they're yours to change.
+   >
+   > **And why does it live in my repo, not in a GitHub App?** So you can see and change every part during the course. In a team you'd usually run it once, centrally. See [Why the whole factory lives in this repo](../README.md#why-the-whole-factory-lives-in-this-repo).
 4. When the pull request appears, write the time: *PR opened*. The PR body says how long the agent took.
 5. **Review the PR yourself**, the way you would review a colleague's. Write down:
    - when you started and finished reading,
    - every question you had that the PR didn't answer (for example: *which time zone? what happens at midnight? where is the test?*).
+
+   > **You might be wondering: is it really a factory if I still review?** Yes. A factory is a fixed line that every change goes through, to the same standard. Each station you automate moves it forward. People setting the rules and making the decisions doesn't make it less of a factory; it's what makes its output trustworthy.
 6. Don't merge yet. You'll come back to it in Lab 2.
+
+   > **You might be wondering: can I just comment "merge" and let it do the rest?** Not in this course, on purpose. Here a person makes the release decision and the factory carries it out. Merging on its own, by policy (for example, through staging and QA agents), is the next stage. The short video after Lab 4 covers it.
 
 ## Fill in labs/my-factory.md, section Lab 1
 | Stage | Minutes |

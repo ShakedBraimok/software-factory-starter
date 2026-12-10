@@ -24,6 +24,8 @@ The feature: **CSV export of a project's tasks.** It has a permission rule behin
 5. **Review.** On the export PR, add the **`review-this`** label. Read the OpenHands review next to your own.
 6. **Release decision.** Would you merge? Write down why in one sentence, naming the evidence. If the answer is yes, merge.
 
+   > **You might be wondering: why not let the factory merge after `/approve`?** You approved a *plan*, not the result. The release decision needs the evidence that only exists after the build: tests, CI, the review. Letting the factory merge by policy is the next stage, once your evidence rules are good enough to trust (the video after Lab 4).
+
 ## Fill in labs/my-factory.md, section Lab 3: your working agreement
 Five lines your team could adopt tomorrow:
 1. Which changes need a plan gate, and who approves the plan.

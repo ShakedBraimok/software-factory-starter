@@ -9,14 +9,29 @@ on:
 
 permissions:
   contents: read
+  statuses: write
 
 jobs:
   test:
     runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
     steps:
+      # The agent's PR is opened by the workflow token, which doesn't start pull_request
+      # workflows. So the factory starts CI with workflow_dispatch on the PR's branch,
+      # and CI reports its result on that commit, where the PR shows it as the "CI" check.
+      - name: Show "CI running" on the pull request
+        if: github.event_name == 'workflow_dispatch'
+        run: gh api "repos/${{ github.repository }}/statuses/${{ github.sha }}" -f state=pending -f context=CI -f description="Tests are running" -f target_url="$RUN_URL"
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
       - run: pip install pytest
       - run: python -m pytest -q
+      - name: Show the result on the pull request
+        if: always() && github.event_name == 'workflow_dispatch'
+        run: |
+          if [ "${{ job.status }}" = "success" ]; then state=success; desc="Tests passed"; else state=failure; desc="Tests failed"; fi
+          gh api "repos/${{ github.repository }}/statuses/${{ github.sha }}" -f state=$state -f context=CI -f description="$desc" -f target_url="$RUN_URL"

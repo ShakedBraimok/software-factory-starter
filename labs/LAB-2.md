@@ -13,7 +13,7 @@ In Unit 2 you saw that context and guardrails decide what the agent produces. He
 
    Write yours first. Then compare with `labs/kit/lab-2/AGENTS.example.md` and take what you missed. Commit to `main`.
 3. **Run the loop.** Open a new issue **"Lab 2 · Urgent alerts during a pause"**. The agent starts when you submit it.
-4. When the PR opens, the factory starts CI on it. Check:
+4. When the PR opens, the factory starts CI on it. Within a minute or two the PR shows a **CI** check (on the **Conversation** tab, next to the merge button), linked to the run. Check:
    - Did the agent read D-12 and mention it?
    - Is there a test for an urgent alert reaching a paused user? Does it use two users?
    - Did CI pass?
