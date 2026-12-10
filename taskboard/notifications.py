@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from datetime import datetime
+from zoneinfo import ZoneInfo
 
 from .models import Alert, Pause, Project, User
 
@@ -17,3 +18,13 @@ def should_notify(user: User, project: Project, alert: Alert, pauses: list[Pause
 
 def recipients(project: Project, users: dict[str, User], alert: Alert, pauses: list[Pause], now: datetime) -> list[User]:
     return [users[uid] for uid in sorted(project.member_ids) if should_notify(users[uid], project, alert, pauses, now)]
+
+
+def pause_ends_at(pause: Pause, user: User) -> datetime:
+    """The moment the pause ends, as an aware datetime in the user's own time zone."""
+    return pause.until.astimezone(ZoneInfo(user.timezone))
+
+
+def pause_ends_label(pause: Pause, user: User) -> str:
+    """e.g. "Notifications resume Monday 09:00", in the user's own time zone."""
+    return f"Notifications resume {pause_ends_at(pause, user):%A %H:%M}"
