@@ -45,6 +45,7 @@ jobs:
       ISSUE_TITLE: ${{ github.event.issue.title }}
       ISSUE_BODY: ${{ github.event.issue.body }}
       ISSUE_CREATED: ${{ github.event.issue.created_at }}
+      ISSUE_UPDATED: ${{ github.event.issue.updated_at }}
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       # An issue opened with a label (the Lab 3 template adds agent-plan) also sends a
@@ -54,8 +55,10 @@ jobs:
         run: |
           go=true
           if [ "${{ github.event.action }}" = "labeled" ]; then
-            age=$(( $(date -u +%s) - $(date -u -d "$ISSUE_CREATED" +%s) ))
-            if [ "$age" -lt 60 ]; then go=false; echo "Label was added when the issue was opened; the opened run handles it."; fi
+            # Measure when the label was added (the event's updated_at), not when this step
+            # runs: this run can wait behind the "opened" run in the concurrency queue.
+            age=$(( $(date -u -d "$ISSUE_UPDATED" +%s) - $(date -u -d "$ISSUE_CREATED" +%s) ))
+            if [ "$age" -lt 15 ]; then go=false; echo "Label was added when the issue was opened; the opened run handles it."; fi
           fi
           echo "go=$go" >> "$GITHUB_OUTPUT"
 
@@ -116,7 +119,13 @@ jobs:
         if: steps.gate.outputs.go == 'true' && env.MODE == 'plan'
         run: |
           [ -f .agent/plan.md ] || { gh issue comment "$ISSUE_NUMBER" --body "The agent finished without writing a plan. See the run log."; exit 1; }
-          { echo "### Agent plan"; echo; cat .agent/plan.md; echo; echo "---"; echo "Took $(( $(date -u +%s) - STARTED ))s, cost \$${AGENT_COST:-?}. Reply \`/approve\` to build it, or edit the issue and add the \`agent-plan\` label to plan again."; } > /tmp/plan_comment.md
+          {
+            echo "### Agent plan"; echo; cat .agent/plan.md; echo; echo "---"
+            echo "Took $(( $(date -u +%s) - STARTED ))s, cost \$${AGENT_COST:-?}."; echo
+            echo "**To build this plan, reply:**"; echo
+            echo '```'; echo '/approve'; echo '```'; echo
+            echo "Or edit the issue and add the \`agent-plan\` label to plan again."
+          } > /tmp/plan_comment.md
           gh issue comment "$ISSUE_NUMBER" --body-file /tmp/plan_comment.md
           gh issue edit "$ISSUE_NUMBER" --remove-label agent-plan || true
 

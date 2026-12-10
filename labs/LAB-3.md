@@ -16,7 +16,7 @@ The feature: **CSV export of a project's tasks.** It has a permission rule behin
    - Did it find D-7?
    - Does "how I will show it works" include a non-admin user who must *not* see a confidential task?
    - If not, edit the issue and add the `agent-plan` label to plan again.
-3. **Approve.** Comment `/approve`. The agent builds the change and follows your approved plan.
+3. **Approve.** Comment `/approve` (the plan comment ends with it in a box: use its copy button). The agent builds the change and follows your approved plan.
 4. **Add the review agent.**
    - Copy `labs/kit/lab-3/pr-review.yml` to `.github/workflows/pr-review.yml`.
    - Write your team's review rules in `.agents/skills/code-review.md`. Compare with `labs/kit/lab-3/code-review.example.md`.
