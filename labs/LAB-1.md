@@ -4,6 +4,8 @@
 
 In Unit 1 you saw that writing code is no longer the slow part. Now measure it on your own factory.
 
+The agent works on **Taskboard**, a small task app made for the course: projects, tasks (some confidential), notifications you can pause, and the team's decision records. See [Meet Taskboard](../README.md#meet-taskboard-the-app-youll-work-on). Today's change: show users when their notification pause ends.
+
 ## Steps
 1. **Set up your fork** (10 minutes, once for all four labs). Follow [Set up](../README.md#set-up-10-minutes-once-for-all-four-labs) in the README:
    - get **your own** LLM API key,

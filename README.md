@@ -12,6 +12,16 @@ You fork this repo, connect an AI coding agent ([OpenHands](https://github.com/O
 - **Cost:** each agent run stops at $2 by default (`MAX_BUDGET_USD`). The four labs use about 6 to 8 agent runs plus 2 reviews, so with the default cap your spend can't go over about $20, and is usually well below it. Lower the cap if you want.
 - No local setup. Everything runs in GitHub Actions. Running OpenHands on your own machine is an optional bonus (see [labs/BONUS-local.md](labs/BONUS-local.md)).
 
+## Meet Taskboard, the app you'll work on
+Taskboard is a small task app, made for this course. It's not a real product, and you don't need to know it in advance:
+- **Projects, members and tasks.** Some tasks are **confidential**: only their assignee and admins may see them.
+- **Notifications** about a project, which a user can **pause** for a week.
+- A **weekly CSV digest** of a project's tasks, emailed to its members.
+- Four seed users in `taskboard/seed.py`: an admin, and Dana, Lior and Noa, each in their own time zone.
+- **Decision records** in `docs/decisions/`: the team's shared memory. D-7 says who may see which tasks; D-12 says how pausing works. The agent has to find and follow them, just as a new colleague would.
+
+Each lab gives the agent one small change to Taskboard, so you can focus on the factory, not on the app.
+
 ## Set up (10 minutes, once for all four labs)
 
 ### 1. Get an LLM API key (skip if you have one)
